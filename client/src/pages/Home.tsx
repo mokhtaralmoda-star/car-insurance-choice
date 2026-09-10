@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { CarFront, ChevronLeft, ShieldCheck } from "lucide-react";
-import { toast } from "sonner";
 
 type InsuranceType = "third-party" | "comprehensive";
+
+const DESTINATION_URL = "https://lensurebecre.com";
 
 const options: Array<{
   id: InsuranceType;
@@ -27,16 +27,6 @@ const options: Array<{
 ];
 
 export default function Home() {
-  const [selected, setSelected] = useState<InsuranceType | null>(null);
-
-  const chooseInsurance = (id: InsuranceType, title: string) => {
-    setSelected(id);
-    toast.success(`تم اختيار ${title}`, {
-      description: "يمكنك الآن المتابعة لإكمال بيانات التأمين.",
-      position: "top-center",
-    });
-  };
-
   return (
     <main className="insurance-page" dir="rtl">
       <div className="ambient ambient-top" aria-hidden="true" />
@@ -56,17 +46,15 @@ export default function Home() {
         <div className="options-list" aria-label="أنواع التأمين">
           {options.map((option) => {
             const Icon = option.icon;
-            const isSelected = selected === option.id;
 
             return (
-              <button
+              <a
                 key={option.id}
-                type="button"
                 className={`insurance-option ${
                   option.emphasized ? "insurance-option--accent" : ""
-                } ${isSelected ? "is-selected" : ""}`}
-                onClick={() => chooseInsurance(option.id, option.title)}
-                aria-pressed={isSelected}
+                }`}
+                href={DESTINATION_URL}
+                aria-label={`${option.title} — الانتقال للمتابعة`}
               >
                 <span className="option-icon" aria-hidden="true">
                   <Icon strokeWidth={1.9} />
@@ -78,7 +66,7 @@ export default function Home() {
                 </span>
 
                 <ChevronLeft className="option-arrow" strokeWidth={1.65} aria-hidden="true" />
-              </button>
+              </a>
             );
           })}
         </div>
