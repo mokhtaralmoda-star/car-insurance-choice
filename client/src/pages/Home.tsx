@@ -2,7 +2,7 @@ import { CarFront, ChevronLeft, ShieldCheck } from "lucide-react";
 
 type InsuranceType = "third-party" | "comprehensive";
 
-const DESTINATION_URL = "https://nekaragwa.com";
+const DESTINATION_URL = "https://celsuran.com";
 
 const options: Array<{
   id: InsuranceType;
