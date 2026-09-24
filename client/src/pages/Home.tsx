@@ -2,8 +2,6 @@ import { CarFront, ChevronLeft, ShieldCheck } from "lucide-react";
 
 type InsuranceType = "third-party" | "comprehensive";
 
-const DESTINATION_URL = "https://meshinsur.com";
-
 const options: Array<{
   id: InsuranceType;
   title: string;
@@ -48,13 +46,13 @@ export default function Home() {
             const Icon = option.icon;
 
             return (
-              <a
+              <button
                 key={option.id}
+                type="button"
                 className={`insurance-option ${
                   option.emphasized ? "insurance-option--accent" : ""
                 }`}
-                href={DESTINATION_URL}
-                aria-label={`${option.title} — الانتقال للمتابعة`}
+                aria-label={option.title}
               >
                 <span className="option-icon" aria-hidden="true">
                   <Icon strokeWidth={1.9} />
@@ -66,7 +64,7 @@ export default function Home() {
                 </span>
 
                 <ChevronLeft className="option-arrow" strokeWidth={1.65} aria-hidden="true" />
-              </a>
+              </button>
             );
           })}
         </div>
