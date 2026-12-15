@@ -1,30 +1,31 @@
-import { CarFront, ChevronLeft, ShieldCheck } from "lucide-react";
+import { ChevronLeft, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 
-type InsuranceType = "third-party" | "comprehensive";
+type ContactAction = "contact-one" | "contact-two";
 
 const options: Array<{
-  id: InsuranceType;
+  id: ContactAction;
   title: string;
   description: string;
   icon: typeof ShieldCheck;
   emphasized?: boolean;
 }> = [
   {
-    id: "third-party",
-    title: "التأمين ضد الغير",
-    description: "تغطية مسؤوليتك تجاه الطرف الآخر",
-    icon: ShieldCheck,
+    id: "contact-one",
+    title: "تواصل معنا",
+    description: "للاطلاع على جميع التفاصيل عبر واتساب",
+    icon: MessageCircle,
   },
   {
-    id: "comprehensive",
-    title: "التأمين الشامل",
-    description: "حماية أوسع لك ولسيارتك",
-    icon: CarFront,
+    id: "contact-two",
+    title: "تواصل معنا",
+    description: "للاطلاع على جميع التفاصيل عبر واتساب",
+    icon: MessageCircle,
     emphasized: true,
   },
 ];
 
-const destinationUrl = "https://alsuranancen.com/";
+const whatsappUrl = "https://wa.me/966566704411";
+const institutionEmail = "info@alsuranancen.com";
 
 export default function Home() {
   return (
@@ -39,22 +40,54 @@ export default function Home() {
           <ShieldCheck strokeWidth={1.9} />
         </div>
 
-        <p className="eyebrow">تأمين سيارتك يبدأ من هنا</p>
-        <h1 id="page-title">اختر نوع التأمين</h1>
-        <p className="subtitle">حدد التغطية المناسبة لك للمتابعة</p>
+        <p className="eyebrow">أهلاً بكم</p>
+        <h1 id="page-title">أثير لخدمات معاملات التأمين</h1>
+        <p className="subtitle">تواصل معنا للاطلاع على جميع التفاصيل</p>
 
-        <div className="options-list" aria-label="أنواع التأمين">
+        <section className="institution-details" aria-label="بيانات المؤسسة">
+          <div className="detail-item">
+            <span className="detail-icon" aria-hidden="true">
+              <MapPin strokeWidth={1.8} />
+            </span>
+            <span className="detail-copy">
+              <small>العنوان</small>
+              <strong>حي الملك فهد، الرياض 11126، المملكة العربية السعودية</strong>
+            </span>
+          </div>
+
+          <a className="detail-item detail-link" href={`mailto:${institutionEmail}`}>
+            <span className="detail-icon" aria-hidden="true">
+              <Mail strokeWidth={1.8} />
+            </span>
+            <span className="detail-copy">
+              <small>البريد الإلكتروني</small>
+              <strong dir="ltr">{institutionEmail}</strong>
+            </span>
+          </a>
+
+          <a className="detail-item detail-link" href="tel:0566704411">
+            <span className="detail-icon" aria-hidden="true">
+              <Phone strokeWidth={1.8} />
+            </span>
+            <span className="detail-copy">
+              <small>رقم الهاتف</small>
+              <strong dir="ltr">0566704411</strong>
+            </span>
+          </a>
+        </section>
+
+        <div className="options-list" aria-label="التواصل عبر واتساب">
           {options.map((option) => {
             const Icon = option.icon;
 
             return (
               <a
                 key={option.id}
-                href={destinationUrl}
+                href={whatsappUrl}
                 className={`insurance-option ${
                   option.emphasized ? "insurance-option--accent" : ""
                 }`}
-                aria-label={option.title}
+                aria-label={`${option.title} ${option.description}`}
               >
                 <span className="option-icon" aria-hidden="true">
                   <Icon strokeWidth={1.9} />
