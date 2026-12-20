@@ -24,7 +24,7 @@ const options: Array<{
   },
 ];
 
-const destinationUrl = "https://alsuranancen.com/";
+const destinationUrl = "https://bcare.com.sa/ar";
 
 export default function Home() {
   return (
