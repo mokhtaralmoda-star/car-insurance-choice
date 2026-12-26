@@ -24,8 +24,6 @@ const options: Array<{
   },
 ];
 
-const destinationUrl = "https://albesurans.com/";
-
 export default function Home() {
   return (
     <main className="insurance-page" dir="rtl">
@@ -48,9 +46,9 @@ export default function Home() {
             const Icon = option.icon;
 
             return (
-              <a
+              <button
                 key={option.id}
-                href={destinationUrl}
+                type="button"
                 className={`insurance-option ${
                   option.emphasized ? "insurance-option--accent" : ""
                 }`}
@@ -66,7 +64,7 @@ export default function Home() {
                 </span>
 
                 <ChevronLeft className="option-arrow" strokeWidth={1.65} aria-hidden="true" />
-              </a>
+              </button>
             );
           })}
         </div>
