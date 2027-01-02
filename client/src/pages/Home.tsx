@@ -43,7 +43,7 @@ export default function Home() {
         <h1 id="page-title">اختر نوع التأمين</h1>
         <p className="subtitle">حدد التغطية المناسبة لك للمتابعة</p>
 
-        <div className="options-list" aria-label="أنواع التأمين">
+        <div className="options-list">
           {options.map((option) => {
             const Icon = option.icon;
 
